@@ -1,3 +1,9 @@
+નવું (v1.4):
+- Dashboard ની દરેક ટાઇલ ડ્રોપડાઉનની જેમ નીચે ખૂલે (બીજા પેજ પર ન જાય).
+- Pending અને Register ટેબ કાઢી નાખ્યા (Dashboard ડ્રોપડાઉન અને Customers માં બધું છે). હવે 4 ટેબ: Dashboard, New Entry, Payment, Customers.
+- ડિઝાઇન બ્રાઉન (વાદળી/પીળો નહીં). હેડિંગ: Rudraksh Xerox / Stamp Register.
+- સ્ક્રીન પહોળાઈ મુજબ આખી એપ આપમેળે મોટી/નાની થાય.
+
 નવું (v1.3 – S25 Ultra ફિટ):
 - બધા બટન સરખા માપના, કપાય નહીં તેવી 2-કોલમ ગ્રીડ; Customers ની Previous Stamps હવે સાફ કાર્ડ.
 - Customer ની અંદર સ્ટેમ્પ ઉમેરવાને બદલે New Entry માં "Existing customer" સર્ચ કરીને પસંદ કરો.
