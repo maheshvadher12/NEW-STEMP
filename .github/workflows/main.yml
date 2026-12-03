@@ -1,0 +1,77 @@
+name: Build Rudraksh Stamp Register APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Node dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Bundle PDF libraries into the app (so PDF works offline)
+        run: |
+          mkdir -p www/lib
+          cp node_modules/jspdf/dist/jspdf.umd.min.js www/lib/ || echo "jsPDF not copied"
+          cp node_modules/pdfjs-dist/build/pdf.min.js www/lib/ || echo "pdf.js not copied"
+          cp node_modules/pdfjs-dist/build/pdf.worker.min.js www/lib/ || echo "pdf.js worker not copied"
+          ls -la www/lib
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Allow phone camera for photo upload
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          if ! grep -q 'android.permission.CAMERA' "$MANIFEST"; then
+            sed -i '/<application/i \    <uses-permission android:name="android.permission.CAMERA" />' "$MANIFEST"
+            sed -i '/<application/i \    <uses-feature android:name="android.hardware.camera" android:required="false" />' "$MANIFEST"
+          fi
+          grep -n 'CAMERA\|camera' "$MANIFEST"
+
+      - name: App icon, splash and WhatsApp plugin
+        run: |
+          cp -r resources/android/res/. android/app/src/main/res/
+          find android/app/src/main/res -name 'splash.png' -exec cp resources/android/splash.png {} \;
+          mkdir -p android/app/src/main/java/com/rudraksh/stampregister
+          cp native/*.java android/app/src/main/java/com/rudraksh/stampregister/
+
+      - name: Copy web app into Android project
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rudraksh-Stamp-Register-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
