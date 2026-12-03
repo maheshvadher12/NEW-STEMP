@@ -181,6 +181,8 @@ tr.cust-row:active{background:var(--brand-50);}
 .acc-head{width:100%;display:flex;align-items:center;gap:10px;padding:14px;min-height:56px;background:none;border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .acc-head:active{background:var(--brand-50);}
 .acc-name{flex:1;min-width:0;font-size:16.5px;font-weight:800;color:var(--ink);overflow-wrap:anywhere;}
+.acc-name.nm-due{color:#dc2626;}
+.acc-name.nm-ok{color:#15803d;}
 .acc-name small{font-weight:600;color:var(--muted);font-size:12.5px;margin-left:6px;}
 .acc-chev{width:20px;height:20px;flex:0 0 auto;color:var(--muted);transition:transform .2s ease;}
 .acc-item.open .acc-chev{transform:rotate(180deg);}
@@ -339,6 +341,9 @@ td .btn-done,.cust-head .btn{min-height:40px;padding:0 14px;font-size:13.5px;}
 
 /* ===== Stamp splash screen ===== */
         #splash{position:fixed;inset:0;z-index:9999;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;cursor:pointer;transition:opacity .6s ease,visibility .6s ease;}
+        #okLight{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;width:16px;height:16px;border-radius:50%;background:#16a34a;border:2px solid #fff;box-shadow:0 0 12px 4px rgba(34,197,94,.75);z-index:10000;pointer-events:none;}
+        #okLight.on{display:block;animation:okBlink .38s ease-in-out 5;}
+        @keyframes okBlink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.12;transform:scale(.7);}}
         #splash.hide{opacity:0;visibility:hidden;pointer-events:none;}
         #splash .pad{position:relative;width:min(78vw,460px);}
         #splash .tag{min-height:1.6em;font-family:'Montserrat','Segoe UI',sans-serif;font-weight:800;font-size:clamp(16px,4.6vw,26px);letter-spacing:.22em;color:#5a2a12;text-align:center;white-space:nowrap;}
@@ -774,6 +779,41 @@ html,body{max-width:100%;overflow-x:hidden;}
 .tb-tile.on{background:#fffdfb;}
 .tb-top{background:linear-gradient(135deg,#3b1a0d,#8b4a24) !important;}
 </style>
+<style id="glassButtons">
+/* All buttons: identical font + size, iPhone-style frosted glass */
+body{background:radial-gradient(60% 40% at 8% 0%,rgba(222,160,110,.28),transparent 70%),radial-gradient(55% 40% at 100% 18%,rgba(110,150,230,.20),transparent 70%),radial-gradient(60% 45% at 50% 100%,rgba(120,200,150,.18),transparent 70%),var(--bg);background-attachment:fixed;}
+.btn,.btn-print,.btn-done,.btn-reset,.btn-delete,.btn-pdf,.btn-extract,.btn-wa,.btn-warn,.btn-add-icon,.wabtn,.tbb,.tbb.sm,.cam-btn,.tb-acts button{
+  --g:#8b4a24;--tx:#fff;--mix:78%;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;
+  font-family:inherit !important;font-size:14px !important;font-weight:700 !important;line-height:1.2 !important;letter-spacing:0 !important;text-shadow:none !important;
+  color:var(--tx) !important;border:1px solid rgba(255,255,255,.7) !important;border-radius:14px !important;white-space:nowrap;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.50) 0%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.18) 100%),color-mix(in srgb,var(--g) var(--mix),transparent) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(180%) !important;backdrop-filter:blur(16px) saturate(180%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(0,0,0,.10),0 1px 2px rgba(40,18,8,.14),0 8px 20px color-mix(in srgb,var(--g) 26%,transparent) !important;
+  transition:transform .12s ease,filter .12s ease;}
+.btn:active,.btn-print:active,.btn-done:active,.btn-reset:active,.btn-delete:active,.btn-pdf:active,.btn-wa:active,.btn-warn:active,.wabtn:active,.tbb:active,.cam-btn:active{transform:scale(.97);filter:brightness(.96);opacity:1;}
+.btn *,.btn-print *,.btn-done *,.btn-reset *,.btn-delete *,.btn-pdf *,.btn-wa *,.btn-warn *,.wabtn *,.tbb *,.cam-btn *{font:inherit;color:inherit;}
+.btn:hover,.btn-done:hover{background-color:transparent;}
+/* solid-tint variants (white text) */
+.btn,.tbb{--g:#8b4a24;}
+.btn-done,.btn.btn-done,.tbb.green{--g:#138808;}
+.tbb.gray{--g:#5d6b7a;} .tbb.red{--g:#d92d20;} .tbb.amber{--g:#c2410c;}
+/* light-glass variants (dark text) */
+.btn-reset,.btn.btn-reset,.btn-print,.wabtn.btn-reset,.wabtn.btn-print,.cam-btn{--g:#ffffff;--tx:#5a2a12;--mix:62%;}
+.btn-reset,.btn.btn-reset,.wabtn.btn-reset{--tx:#334155;}
+.btn-pdf{--g:#8b4a24;--tx:#5a2a12;--mix:20%;}
+.btn-wa{--g:#16a34a;--tx:#14532d;--mix:22%;}
+.btn-warn{--g:#f59e0b;--tx:#92400e;--mix:26%;}
+.btn-delete,.btn.btn-delete{--g:#ef4444;--tx:#b91c1c;--mix:20%;}
+.tbb,.tbb.sm,.btn-done.sm{min-height:44px;}
+.tbb.sm,.pay-line .btn-done,.pay-line .btn-warn,.act-grid button{min-height:40px;}
+.btn .ic,.btn-print .ic,.wabtn .ic,.tbb .ic,.tbb.sm .ic,.btn-done .ic,.btn-pdf .ic,.btn-warn .ic,.btn-delete .ic,.btn-wa .ic{width:17px !important;height:17px !important;}
+.btn-group .btn.btn-add-icon{flex:0 0 46px;width:46px;min-width:46px;min-height:46px;padding:0;}
+/* bottom bar + app header chip in the same glass */
+.bottomnav{background:rgba(255,255,255,.72) !important;-webkit-backdrop-filter:blur(20px) saturate(180%) !important;backdrop-filter:blur(20px) saturate(180%) !important;border-top:1px solid rgba(255,255,255,.8) !important;box-shadow:0 -6px 24px rgba(40,18,8,.08);}
+.tab{font-family:inherit !important;font-size:11px !important;font-weight:700 !important;}
+@media print{.btn,.btn-print,.btn-done,.btn-reset,.btn-delete,.btn-pdf,.btn-wa,.btn-warn,.wabtn,.tbb{display:none !important;}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7L21 16"/><path d="M16 16h5v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13l8.5 8"/><path d="M6 13h3a4 4 0 0 0 0-8"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol><symbol id="i-restore" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol></defs></svg>
@@ -920,25 +960,15 @@ html,body{max-width:100%;overflow-x:hidden;}
             <h3><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Customers</h3>
             
             <div class="no-print reg-bar">
-                <select id="payFilter" onchange="renderCustomers()" aria-label="Payment filter">
-                    <option value="all">All payments</option>
-                    <option value="due">Payment pending</option>
-                    <option value="paid">Paid (clear)</option>
-                </select>
                 <button type="button" id="regPdfBtn" onclick="downloadRegisterPDF()" class="btn btn-print" aria-label="Download register PDF"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Register PDF</span></button>
             </div>
-            <div id="paySummary" class="no-print"></div>
             <input type="search" id="custSearch" class="cust-search" placeholder="Search customer name or mobile" oninput="renderCustomers()">
             <div id="custListBody" class="acc-list"></div>
-            <p class="muted-note no-print" style="margin-top:12px">Tap a customer to open / close the details.</p>
         </div>
         <div id="custDetailHolder" style="display:none">
         <div id="custDetailView" style="display:none">
             <div class="card cust-head" id="custDetailHead"></div>
-            <div class="card">
-                <h3><svg class="ic" aria-hidden="true"><use href="#i-rupee"/></svg>Payment Details</h3>
-                <div id="custPayBody"></div>
-            </div>
+            <div id="custPayBody" style="display:none"></div>
             <div class="card cust-actions">
                 <button type="button" class="btn" onclick="newStampForCust()"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>New Stamp for this customer</button>
             </div>
@@ -955,6 +985,7 @@ html,body{max-width:100%;overflow-x:hidden;}
 
 <div class="site-footer no-print">© Rudraksh Book Store &nbsp;·&nbsp; <b>Jayesh Tadaviya</b> &nbsp;·&nbsp; Contact: <a href="tel:8140017579">8140017579</a></div>
 <div id="toast"></div>
+<div id="okLight" aria-hidden="true"></div>
 <div id="dlg"><div class="box"><div id="dlgMsg"></div><div class="row"><button class="btn btn-reset" id="dlgNo">No</button><button class="btn" id="dlgYes">Yes</button></div></div></div>
 <div id="payDlg" role="dialog" aria-modal="true" aria-labelledby="payDlgTitle">
   <div class="box">
@@ -985,9 +1016,10 @@ html,body{max-width:100%;overflow-x:hidden;}
   <div class="box">
     <h3><svg class="ic" aria-hidden="true"><use href="#i-sync"/></svg>Sync</h3>
     <div id="syncInfo" class="tb-info"></div>
-    <button type="button" class="wabtn send-brand" onclick="backupData()"><svg class="ic" aria-hidden="true"><use href="#i-sync"/></svg>Sync Now (save to Google Drive)</button>
+    <button type="button" class="wabtn send-brand" onclick="backupData()"><svg class="ic" aria-hidden="true"><use href="#i-sync"/></svg>Sync Now</button>
     <button type="button" class="wabtn btn-print" onclick="document.getElementById('bkFile').click()"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg>Restore from Drive / file</button>
     <input type="file" id="bkFile" accept=".json,application/json" hidden onchange="restoreData()">
+    <button type="button" class="wabtn btn-reset" onclick="setDriveUrl()">Drive link</button>
     <button type="button" class="wabtn btn-reset" onclick="closeBackupDialog()">Close</button>
   </div>
 </div>
@@ -1191,7 +1223,15 @@ html,body{max-width:100%;overflow-x:hidden;}
     let records = [];
     let db = null;
 
+    // success feedback: only a small green light blinks in the top-right corner (no message to dismiss)
+    function blinkOk() {
+        const l = document.getElementById('okLight'); if (!l) return;
+        l.classList.remove('on'); void l.offsetWidth; l.classList.add('on');
+        clearTimeout(blinkOk.t); blinkOk.t = setTimeout(() => l.classList.remove('on'), 1900);
+    }
+    const OK_TOAST = /^(Record saved|Entry updated|Sync file ready|Payment marked as|Moved back to Pending|Stock updated|Added \d+ to stock)/;
     function toast(m) {
+        if (OK_TOAST.test(String(m))) { blinkOk(); return; }
         const t = document.getElementById('toast');
         t.textContent = m; t.style.display = 'block';
         clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 3500);
@@ -1246,10 +1286,12 @@ html,body{max-width:100%;overflow-x:hidden;}
         });
     }
     async function saveRec(rec) {
+        if (typeof applyingRemote === 'undefined' || !applyingRemote) { rec.updatedAt = Date.now(); scheduleAutoSync(); }
         if (db) return dbTx(st => st.put(rec));
         localStorage.setItem(LS_KEY, JSON.stringify(records));
     }
     async function removeRec(id) {
+        if (typeof applyingRemote === 'undefined' || !applyingRemote) { addTomb(id); scheduleAutoSync(); }
         if (db) return dbTx(st => st.delete(id));
         localStorage.setItem(LS_KEY, JSON.stringify(records));
     }
@@ -1437,6 +1479,7 @@ html,body{max-width:100%;overflow-x:hidden;}
         stock = (st && typeof st === 'object') ? st : {};
     }
     async function persistStock() {
+        scheduleAutoSync();
         try { localStorage.setItem(STOCK_KEY, JSON.stringify(stock)); } catch (e) {}
         try { await stampDbSet('stock', stock); } catch (e) {}
     }
@@ -1909,7 +1952,8 @@ html,body{max-width:100%;overflow-x:hidden;}
                 y += 44; pages.push(cv);
             };
             newPage();
-            list.forEach((rec, idx) => {
+            for (let idx = 0; idx < list.length; idx++) {
+                const rec = list[idx];
                 const qty = getQty(rec);
                 const payTxt = !hasAmount(rec) ? '—' : (rec.billPayment === 'Unpaid' ? 'Pending ₹' : 'Paid ₹') + fmtINR(rec.billAmount);
                 const cells = [
@@ -1924,15 +1968,33 @@ html,body{max-width:100%;overflow-x:hidden;}
                 ctx.font = `400 20px ${PDF_FONT}`;
                 const wrapped = cells.map((t, i) => wrapLines(ctx, t, cols[i][1] - 2 * PAD));
                 const rh = Math.max(...wrapped.map(w => w.length)) * LH + 2 * PAD;
-                if (y + rh > H - M - 40) newPage();
+                // stamp images of this entry (finished stamp photos + image documents given with the request), printed under the row
+                const IMW = 270, IMH = 200, GAP = 14, PER = 4;
+                const srcs = getStampImgs(rec).concat(getDocs(rec).map(d => d && d.data));
+                const imgs = [];
+                for (const d of srcs) {
+                    if (/^data:image/i.test(d || '')) { try { imgs.push(await loadImage(d)); } catch (e) { /* skip unreadable image */ } }
+                }
+                if (y + rh + (imgs.length ? IMH + GAP : 0) > H - M - 40) newPage();
                 wrapped.forEach((lines, i) => {
                     ctx.fillStyle = i === 6 ? (!hasAmount(rec) ? '#64748b' : rec.billPayment === 'Unpaid' ? '#b91c1c' : '#15803d') : '#0f172a';
                     ctx.font = `${i === 1 || i === 6 ? 700 : 400} 20px ${PDF_FONT}`;
                     lines.forEach((l, k) => ctx.fillText(l, xs[i] + PAD, y + PAD + k * LH));
                 });
                 y += rh;
+                for (let k = 0; k < imgs.length; k += PER) {
+                    if (y + IMH + GAP > H - M - 40) newPage();
+                    imgs.slice(k, k + PER).forEach((im, j) => {
+                        const sc = Math.min(IMW / im.naturalWidth, IMH / im.naturalHeight);
+                        const w = im.naturalWidth * sc, h = im.naturalHeight * sc;
+                        const cx = M + PAD + j * (IMW + GAP), cy = y;
+                        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.strokeRect(cx - 2, cy - 2, IMW + 4, IMH + 4);
+                        ctx.drawImage(im, cx + (IMW - w) / 2, cy + (IMH - h) / 2, w, h);
+                    });
+                    y += IMH + GAP;
+                }
                 ctx.fillStyle = '#e2e8f0'; ctx.fillRect(M, y - 1, tw, 2);
-            });
+            }
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
             pages.forEach((c, i) => {
@@ -1990,9 +2052,9 @@ html,body{max-width:100%;overflow-x:hidden;}
             document.getElementById('contactNumber').value.trim(),
             texts, document.getElementById('payMode').value,
             document.getElementById('stampAmount').value, baskets.new.files);
-        toast('Record saved');
         resetFormInputs();
-        offerRegWhatsApp(newRec);
+        blinkOk();
+        showTab('dash');
     });
 
     // Delete records (stock is given back for stamps that were already deducted)
@@ -2072,7 +2134,7 @@ html,body{max-width:100%;overflow-x:hidden;}
         ctx.strokeStyle = NAVY; ctx.lineWidth = 3; rr(30, 30, W - 60, H - 60, 18); ctx.stroke();
 
         // header: logo (left) + bill title and shop details (right)
-        const logoEl = document.querySelector('img.logo-image');
+        const logoEl = document.querySelector('.tb-logo img') || document.querySelector('img.logo-image');
         if (logoEl && logoEl.src) {
             try { const logo = await loadImage(logoEl.src); const lw = 460, lh = lw * logo.naturalHeight / logo.naturalWidth; ctx.drawImage(logo, M, 62, lw, lh); } catch (e) { /* skip logo */ }
         }
@@ -2350,12 +2412,107 @@ html,body{max-width:100%;overflow-x:hidden;}
     function openBackupDialog() {
         document.getElementById('bkFile').value = '';
         const a = syncAgeText();
-        document.getElementById('syncInfo').innerHTML = `<b>${esc(a.txt)}</b><br>${records.length} record${records.length === 1 ? '' : 's'} saved on this phone.<br>Sync Now makes a backup file and opens the share sheet — choose <b>Drive</b> to keep it safe.`;
+        document.getElementById('syncInfo').innerHTML = `<b>${esc(a.txt)}</b><br>${records.length} record${records.length === 1 ? '' : 's'} saved on this phone.${driveUrl() ? '<br>Google Drive: auto sync ON' : ''}`;
         document.getElementById('bkDlg').style.display = 'flex';
     }
     function closeBackupDialog() { document.getElementById('bkDlg').style.display = 'none'; }
 
+    // ---------- Google Drive (Apps Script) : one file, overwritten on every sync ----------
+    const DRIVE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9hPXXceL_stTvmQ19bWNtivTTTtGoQ0lkMfkz44gU1KdEIkMAqVFeulilDMqTcisP/exec';
+    const DRIVE_KEY = 'Rudraksh@2026';      // same as SECRET in DriveBackup.gs
+    function driveUrl() { try { return localStorage.getItem('rudrakshDriveUrl') || DRIVE_SCRIPT_URL; } catch (e) { return DRIVE_SCRIPT_URL; } }
+    // ---- two-way sync: every phone sends its new/changed entries and receives the others' ----
+    const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    function getTombs() { try { return JSON.parse(lsGet('rudrakshDeleted')) || {}; } catch (e) { return {}; } }
+    function addTomb(id) { const t = getTombs(); t[id] = Date.now(); lsSet('rudrakshDeleted', JSON.stringify(t)); }
+    let applyingRemote = false;
+    async function putLocal(rec) {
+        const i = records.findIndex(r => r.id === rec.id);
+        if (i >= 0) records[i] = rec; else records.push(rec);
+        if (db) await dbTx(st => st.put(rec)); else localStorage.setItem(LS_KEY, JSON.stringify(records));
+    }
+    async function delLocal(id) {
+        const i = records.findIndex(r => r.id === id);
+        if (i >= 0) records.splice(i, 1);
+        if (db) await dbTx(st => st.delete(id)); else localStorage.setItem(LS_KEY, JSON.stringify(records));
+    }
+    let syncBusy = false;
+    async function driveUpload() {
+        const url = driveUrl(); if (!url) throw new Error('Drive link not set');
+        if (syncBusy) return; syncBusy = true;
+        try {
+            const pushAt = Date.now();
+            const since = Number(lsGet('rudrakshSyncV')) || 0, lastPush = Number(lsGet('rudrakshPushAt')) || 0;
+            const tombs = getTombs(), delOut = {};
+            Object.keys(tombs).forEach(id => { if (!lastPush || tombs[id] > lastPush) delOut[id] = tombs[id]; });
+            const recsOut = records.filter(r => !lastPush || (r.updatedAt || 0) > lastPush);
+            const resp = await fetch(url, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ key: DRIVE_KEY, since, records: recsOut, deleted: delOut }) });
+            const j = await resp.json();
+            if (!j || !j.ok) throw new Error((j && j.error) || 'Drive error');
+            let changed = false;
+            applyingRemote = true;
+            try {
+                const t0 = tombs;
+                for (const id of Object.keys(j.deleted || {})) {
+                    const ts = j.deleted[id]; t0[id] = Math.max(t0[id] || 0, ts);
+                    const loc = records.find(r => String(r.id) === String(id));
+                    if (loc && (loc.updatedAt || 0) <= ts) { await delLocal(loc.id); changed = true; }
+                }
+                lsSet('rudrakshDeleted', JSON.stringify(t0));
+                for (const r of (j.records || [])) {
+                    const tomb = t0[r.id]; if (tomb && (r.updatedAt || 0) <= tomb) continue;
+                    const loc = records.find(x => x.id === r.id);
+                    if (!loc || (r.updatedAt || 0) > (loc.updatedAt || 0)) { delete r._v; await putLocal(r); changed = true; }
+                }
+            } finally { applyingRemote = false; }
+            lsSet('rudrakshSyncV', String(j.ver || 0)); lsSet('rudrakshPushAt', String(pushAt));
+            const d = new Date();
+            lsSet('rudrakshLastBackup', d.toLocaleString('en-IN')); lsSet('rudrakshLastSyncISO', d.toISOString());
+            if (changed) {
+                records.sort((a, b) => b.id - a.id);
+                try { renderRegister(); renderStock(); if (window.tb && window.tb.refresh) window.tb.refresh(); } catch (e) { console.warn(e); }
+            }
+            if (typeof updateSyncLine === 'function') updateSyncLine();
+        } finally { syncBusy = false; }
+    }
+    // other phones' changes: cheap version check, full sync only when something changed
+    async function checkRemote() {
+        const url = driveUrl(); if (!url || syncBusy || navigator.onLine === false || document.hidden) return;
+        try {
+            const r = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'action=ver&key=' + encodeURIComponent(DRIVE_KEY), { redirect: 'follow' });
+            const j = await r.json();
+            if (j && j.ok && String(j.ver) !== String(lsGet('rudrakshSyncV'))) { await driveUpload(); blinkOk(); }
+        } catch (e) { console.warn('Remote check failed', e); }
+    }
+    setInterval(checkRemote, 40000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(checkRemote, 600); });
+    setTimeout(checkRemote, 2500);
+    let autoSyncT = null, autoSyncBusy = false;
+    function scheduleAutoSync() {          // every change is sent to Drive a few seconds later (silently)
+        if (!driveUrl()) return;
+        clearTimeout(autoSyncT);
+        autoSyncT = setTimeout(async () => {
+            if (autoSyncBusy || navigator.onLine === false) return;
+            autoSyncBusy = true;
+            try { await driveUpload(); blinkOk(); } catch (e) { console.warn('Auto sync failed', e); }
+            finally { autoSyncBusy = false; }
+        }, 4000);
+    }
+    function setDriveUrl() {
+        const v = prompt('Drive link', driveUrl());
+        if (v === null) return;
+        try { localStorage.setItem('rudrakshDriveUrl', v.trim()); } catch (e) {}
+        openBackupDialog();
+        if (v.trim()) scheduleAutoSync();
+    }
     async function backupData() {
+        if (driveUrl()) {
+            try { await driveUpload(); blinkOk(); closeBackupDialog(); }
+            catch (e) { console.error(e); toast('Drive sync failed: ' + e.message); }
+            return;
+        }
         try {
             const d = new Date(), pad = n => String(n).padStart(2, '0');
             const fname = `Rudraksh_Backup_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.json`;
@@ -2399,6 +2556,7 @@ html,body{max-width:100%;overflow-x:hidden;}
             renderStock();
             closeBackupDialog();
             inp.value = '';
+            blinkOk();
         } catch (e) { console.error(e); toast('Restore failed: ' + e.message); }
     }
 
@@ -2496,7 +2654,8 @@ html,body{max-width:100%;overflow-x:hidden;}
             try { bill = await generateBill(rec, stampDirNow); }
             catch (billErr) { console.error('Bill PDF error:', billErr); exportErrors.push('Bill: ' + billErr.message); }
 
-            if (bill) openWaDialog(rec, bill);
+            if (bill) { lastBill = bill; lastBillRec = rec; }
+            if (!exportErrors.length) blinkOk();
             if (exportErrors.length) {
                 toast('Customer completed. ' + exportErrors.join(' | ') + ' You can retry from the register.');
             } else {
@@ -2839,12 +2998,10 @@ html,body{max-width:100%;overflow-x:hidden;}
             const open = g.key === custSel;
             const due = dueSum(g.recs);
             const pend = g.recs.filter(r => (r.status || 'done') === 'pending').length;
-            const badge = due > 0 ? `<span class="pay-badge pay-due"><i class="dot"></i>Pending ₹${esc(fmtINR(due))}</span>`
-                : paidAny(g) ? '<span class="pay-badge pay-ok"><i class="dot"></i>Clear</span>'
-                : pend ? `<span class="st-pending">${IC('clock')}${pend}</span>` : '';
+            const badge = (due > 0 ? `<span class="pay-badge pay-due"><i class="dot"></i>Pending ₹${esc(fmtINR(due))}</span>` : '') + (pend ? `<span class="st-pending">${IC('clock')}${pend}</span>` : '');
             return `<div class="acc-item${open ? ' open' : ''}" data-k="${esc(g.key)}">
                 <button type="button" class="acc-head" aria-expanded="${open}" onclick="openCust(this.parentNode.dataset.k)">
-                    <span class="acc-name">${esc(g.name)}</span>${badge}${CHEV}
+                    <span class="acc-name ${due > 0 ? 'nm-due' : 'nm-ok'}">${esc(g.name)}</span>${badge}${CHEV}
                 </button><div class="acc-body"></div></div>`;
         }).join('') : `<div class="acc-empty">${groups.length ? 'No customers found.' : 'No customers yet. Add the first one from "New Entry".'}</div>`;
         if (!custSel) return;
@@ -2852,7 +3009,7 @@ html,body{max-width:100%;overflow-x:hidden;}
         if (!slot) return;                                    // open customer is hidden by search / filter
         const g = groups.find(x => x.key === custSel);
         const due = dueSum(g.recs);
-        document.getElementById('custDetailHead').innerHTML = `<div><div class="mb">${IC('phone')} ${g.mobile ? `<a href="tel:${esc(String(g.mobile).replace(/[^\d+]/g, ''))}" style="color:inherit;text-decoration:underline;">${esc(g.mobile)}</a>` : 'N/A'} &nbsp;·&nbsp; ${g.recs.length} stamp record${g.recs.length > 1 ? 's' : ''}${due > 0 ? ` &nbsp;·&nbsp; <b>Pending ₹${esc(fmtINR(due))}</b>` : ''}</div></div>`;
+        document.getElementById('custDetailHead').innerHTML = `<div><div class="mb">${IC('phone')} ${g.mobile ? `<a href="tel:${esc(String(g.mobile).replace(/[^\d+]/g, ''))}" style="color:inherit;text-decoration:underline;">${esc(g.mobile)}</a>` : 'N/A'} &nbsp;·&nbsp; ${g.recs.length} stamp record${g.recs.length > 1 ? 's' : ''}</div></div>`;
         const paidRecs = g.recs.filter(r => (r.status || 'done') === 'done' && hasAmount(r));
         document.getElementById('custPayBody').innerHTML = paidRecs.length ? paidRecs.map(r => {
             const unpaid = r.billPayment === 'Unpaid';
@@ -2868,7 +3025,6 @@ html,body{max-width:100%;overflow-x:hidden;}
             return `<div class="hc ${cls}">
                 <div class="hc-top"><span class="hc-date">${esc(rec.dateTime || '')}</span>${done ? `<span class="st-done">${IC('check')}Stamp Done</span>` : `<span class="st-pending">${IC('clock')}Stamp Pending</span>`}</div>
                 <div class="hc-text">${esc(contentsText(rec))}</div>
-                <div class="hc-pay">${rec.payMode ? `<span class="pm-badge">${esc(rec.payMode)}</span>` : ''}${payChip(rec)}</div>
                 <div class="act-grid">
                     <button type="button" class="btn-pdf" onclick="reuseStamp(${rec.id})">${IC('repeat')}Use again</button>
                     ${done ? `<button type="button" class="btn-warn" onclick="moveToPending(${rec.id})">${IC('undo')}To Pending</button>`
@@ -2913,7 +3069,7 @@ html,body{max-width:100%;overflow-x:hidden;}
         const box = document.getElementById('custPickList'); if (!box) return;
         const q = (document.getElementById('custPickQ').value || '').trim();
         const groups = groupCustomers(records).filter(g => matchesSearch(g, q)).slice(0, q ? 8 : 5);
-        if (!groups.length) { box.innerHTML = q ? '<div class="muted-note" style="margin:6px 2px 0">No saved customer found — type the name and mobile below.</div>' : ''; return; }
+        if (!groups.length) { box.innerHTML = q ? '<div class="muted-note" style="margin:6px 2px 0">No saved customer found</div>' : ''; return; }
         box.innerHTML = groups.map(g => `<button type="button" class="cp-item" data-k="${esc(g.key)}" onclick="custPickChoose(this.dataset.k)"><b>${esc(g.name)}</b><small>${esc(g.mobile || '')}</small></button>`).join('');
     }
     function custPickChoose(key) {
@@ -2974,7 +3130,7 @@ html,body{max-width:100%;overflow-x:hidden;}
         const el = document.getElementById('syncLine'); if (!el) return;
         const a = syncAgeText();
         el.className = 'sync-line' + (a.warn ? ' warn' : '');
-        el.innerHTML = IC('sync') + '<span>' + esc(a.txt) + (a.warn ? ' — tap Sync' : '') + '</span>';
+        el.innerHTML = IC('sync') + '<span>' + esc(a.txt) + '</span>';
     }
 
     // Print only the Register tab when the user chooses Print Register.
@@ -2994,9 +3150,9 @@ html,body{max-width:100%;overflow-x:hidden;}
     var sp=document.getElementById('splash'); if(!sp) return;
     var pad=document.getElementById('splashPad'), img=document.getElementById('splashImg'), txt=document.getElementById('splashCredit');
     (function(){ var t='Created by Mahesh Vadher'; for(var k=0;k<t.length;k++){ var sp2=document.createElement('span'); sp2.textContent=t[k]===' '?'\u00a0':t[k]; sp2.style.setProperty('--i',k); if(k<10) sp2.className='dim'; txt.appendChild(sp2); } })();
-    var src=document.querySelector('.logo-image'); if(src) img.src=src.src;
+    var src=document.querySelector('.tb-logo img')||document.querySelector('.logo-image'); if(src) img.src=src.src;
     var done=false, timers=[];
-    var realLogo=document.querySelector('.logo-image'), page=document.querySelector('.container');
+    var realLogo=document.querySelector('.tb-logo img')||document.querySelector('.logo-image'), page=document.querySelector('.container');
     if(realLogo) realLogo.style.visibility='hidden';
     function finish(){ if(realLogo) realLogo.style.visibility=''; sp.remove(); }
     function close(){
@@ -3023,7 +3179,7 @@ html,body{max-width:100%;overflow-x:hidden;}
             timers.push(setTimeout(close,reduce?400:3000));
         },begin));
     }
-    if(img.complete) start(); else { img.onload=start; img.onerror=close; }
+    if(img.complete && img.naturalWidth) start(); else { img.onload=start; img.onerror=close; }
     timers.push(setTimeout(close,6000));
 })();
 </script>
@@ -3236,7 +3392,7 @@ document.addEventListener('DOMContentLoaded', function () {
     } else mbox.innerHTML = '';
 
 const sl = list.slice(0, 60);
-    body.innerHTML = sl.length ? sl.map(r => recRow(r, 'pay')).join('') + (list.length > 60 ? `<div class="muted-note" style="text-align:center">Showing latest 60 of ${list.length} – use search to narrow.</div>` : '')
+    body.innerHTML = sl.length ? sl.map(r => recRow(r, 'pay')).join('') + (list.length > 60 ? `<div class="muted-note" style="text-align:center">Showing latest 60 of ${list.length}</div>` : '')
       : empty(payFlt === 'due' ? 'No payment pending 🎉' : 'No payments found');
   }
 
