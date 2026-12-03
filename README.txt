@@ -1,3 +1,12 @@
+નવું (v1.3 – S25 Ultra ફિટ):
+- બધા બટન સરખા માપના, કપાય નહીં તેવી 2-કોલમ ગ્રીડ; Customers ની Previous Stamps હવે સાફ કાર્ડ.
+- Customer ની અંદર સ્ટેમ્પ ઉમેરવાને બદલે New Entry માં "Existing customer" સર્ચ કરીને પસંદ કરો.
+- Completed સ્ટેમ્પ ફરી Pending માં: Register માં "To Pending", Customer history અને Dashboard માં પણ.
+- Payment સ્પષ્ટ: Payment Pending / Paid / "Amount ₹.. billed when stamp is completed".
+- Dashboard ની ટાઇલ દબાવો તો તે ટેબ ખૂલે.
+- Backup ની જગ્યાએ Sync: Last sync દેખાય, 2 દિવસ થાય તો ચેતવણી.
+- PDF / Print A4: મોટી વિગત હોય તો 2 પેજમાં, @page A4.
+
 નવું (v1.2 – TB Tracker સ્ટાઇલ):
 - TB Tracker જેવી ડિઝાઇન: વાદળી હેડર (તારીખ/સમય સાથે), પીળું હીરો બેનર, કલર ટાઇલ્સ, 6 ટેબનું નીચેનું નેવિગેશન, નવા બટન.
 - Dashboard: Stamp Pending, Stamp Completed, Payment Pending (₹), Payment Received (₹), Customers, Today's Entries, This Month Billed, Total Billed. ટાઇલ દબાવો તો નીચે યાદી ખૂલે; ઉપર Customer સર્ચ.

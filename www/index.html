@@ -678,9 +678,93 @@ body{background:var(--bg);}
 }
 
 </style>
+
+<style id="s25-fix">
+/* =====================================================================
+   v1.3 – Galaxy S25 Ultra fit, equal buttons, A4 print
+   ===================================================================== */
+@page{size:A4 portrait;margin:10mm;}
+html,body{max-width:100%;overflow-x:hidden;}
+.container,.card,.acc-item,.acc-body{min-width:0;}
+
+@media screen{
+  /* one button size everywhere: 42px high (small action buttons 40px) */
+  .btn,.btn-print,.btn-done,.btn-reset,.btn-delete,.btn-pdf,.btn-extract,.btn-wa,.btn-warn,.wabtn,.tbb,
+  .pay-line .btn-done,.pay-line .btn-warn,.reg-bar .btn-print,.btn.btn-add-stamp{
+    min-height:42px;padding:0 12px;font-size:13.5px;border-radius:11px;gap:6px;white-space:nowrap;}
+  .tbb.sm{min-height:40px;padding:0 10px;font-size:13px;border-radius:11px;}
+  .btn .ic,.btn-print .ic,.wabtn .ic,.btn-done .ic,.btn-pdf .ic,.btn-warn .ic,.btn-delete .ic,.btn-wa .ic,.tbb .ic{width:16px;height:16px;}
+  .btn-group .btn.btn-add-icon{flex:0 0 46px;width:46px;min-width:46px;min-height:46px;padding:0;}
+  .btn-group .btn{min-height:46px;}
+  .pick-row .cam-btn{min-height:42px;}
+  .tb-acts button{min-height:44px;}
+  .tab{font-size:10.5px;}
+  .tab span{overflow:visible;text-overflow:clip;}
+}
+
+/* equal-width action grids – nothing is ever cut off */
+.act-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;}
+.act-grid>button{width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+
+/* customer history cards */
+.hist-list{display:flex;flex-direction:column;gap:10px;}
+.hc{background:#fff;border:1px solid var(--line);border-left:4px solid #cbd5e1;border-radius:14px;padding:12px;box-shadow:var(--tbsh);min-width:0;}
+.hc.p{border-left-color:#d97706;} .hc.d{border-left-color:#138808;} .hc.u{border-left-color:#d92d20;}
+.hc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.hc-date{font-size:12.5px;font-weight:700;color:var(--muted);}
+.hc-text{margin:8px 0;padding:9px 11px;background:#f8fafc;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:var(--ink);}
+.hc-pay{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.hc-pay .pay-badge{white-space:normal;line-height:1.3;}
+
+/* customer detail inside the accordion: flat, no card-in-card clipping */
+.acc-body .card{border:0;box-shadow:none;padding:0;background:transparent;margin-bottom:12px;animation:none;}
+.acc-body .card>h3{margin-bottom:8px;}
+.acc-body .cust-head{padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#0b2f4e,#1d6fa5);}
+.cust-actions .btn{width:100%;}
+
+/* pending tab cards */
+.pend-rec{background:#fff;border:1px solid var(--line);border-left:4px solid #d97706;border-radius:14px;padding:12px;min-width:0;}
+.pend-rec+.pend-rec{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);}
+.pr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.pr-who{min-width:0;} .pr-who strong{display:block;font-size:15px;color:var(--ink);overflow-wrap:anywhere;} .pr-who small{color:var(--muted);font-weight:600;}
+.pr-meta{font-size:12.5px;color:var(--muted);font-weight:600;margin:3px 0 8px;}
+.pend-rec .stamp-text{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border-radius:10px;padding:9px 11px;font-size:14px;color:var(--ink);}
+.pend-rec .tb-chips{margin-top:8px;}
+
+/* New Entry customer picker */
+.cp-list{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.cp-item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;font:inherit;text-align:left;cursor:pointer;color:var(--ink);}
+.cp-item:active{background:var(--brand-50);}
+.cp-item b{min-width:0;overflow-wrap:anywhere;font-size:14px;} .cp-item small{color:var(--muted);font-weight:600;white-space:nowrap;}
+.cp-sel{align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid var(--brand-200);background:var(--brand-50);border-radius:12px;}
+.cp-sel .btn-pdf{flex:0 0 auto;min-height:38px;background:#fff;}
+
+/* sync status */
+.sync-line{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);margin:-2px 2px 10px;}
+.sync-line .ic{width:14px;height:14px;}
+.sync-line.warn{color:#b45309;}
+#bkDlg .box>h3 .ic{color:var(--brand-600);}
+
+/* register selection bar: 4 + 3 equal buttons */
+.sel-bar{grid-template-columns:repeat(12,minmax(0,1fr)) !important;gap:6px;padding:8px;}
+.sel-bar .sel-count{grid-column:1 / -1 !important;}
+.sel-bar button{grid-column:span 3;min-height:40px !important;padding:0 4px !important;font-size:12px !important;flex-direction:row !important;gap:4px !important;white-space:nowrap !important;}
+.sel-bar #bEdit,.sel-bar #bPend,.sel-bar #bDel{grid-column:span 4;}
+.sel-bar button .ic{width:15px;height:15px;}
+.sel-bar #bWa .ic{display:none;}
+.sel-bar button{font-size:11.5px !important;}
+
+/* ---------- print: A4 ---------- */
+@media print{
+  html,body{width:auto;max-width:none;overflow:visible;}
+  .tb-top,.tb-hero,.bottomnav,.sel-bar,.sync-line{display:none !important;}
+  table{page-break-inside:auto;} tr{page-break-inside:avoid;page-break-after:auto;}
+  thead{display:table-header-group;}
+}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13l8.5 8"/><path d="M6 13h3a4 4 0 0 0 0-8"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol><symbol id="i-restore" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7L21 16"/><path d="M16 16h5v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13l8.5 8"/><path d="M6 13h3a4 4 0 0 0 0-8"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol><symbol id="i-restore" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol></defs></svg>
 <div id="splash" aria-label="Rudraksh Book Store"><div class="pad" id="splashPad"><img id="splashImg" alt="Rudraksh Book Store"><div class="stamper"><div class="stamper-in"><svg viewBox="0 0 1000 403" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%"><defs><linearGradient id="spW" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d9a566"/><stop offset=".5" stop-color="#bd8248"/><stop offset="1" stop-color="#8d5a2b"/></linearGradient><linearGradient id="spEdge" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b3f1c"/><stop offset="1" stop-color="#3f2410"/></linearGradient><radialGradient id="spKnob" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#4a4f5e"/><stop offset=".55" stop-color="#262a35"/><stop offset="1" stop-color="#12141b"/></radialGradient></defs><rect x="0" y="14" width="1000" height="389" rx="64" fill="url(#spEdge)"/><rect x="0" y="0" width="1000" height="389" rx="64" fill="url(#spW)"/><rect x="14" y="14" width="972" height="361" rx="52" fill="none" stroke="#f3d3a3" stroke-width="3" opacity=".55"/><rect x="40" y="40" width="920" height="309" rx="40" fill="none" stroke="#6b3f1c" stroke-width="2" opacity=".35"/><rect x="300" y="82" width="400" height="225" rx="112" fill="#000" opacity=".25" transform="translate(0,10)"/><rect x="300" y="72" width="400" height="225" rx="112" fill="url(#spKnob)"/><ellipse cx="420" cy="122" rx="86" ry="24" fill="#fff" opacity=".22"/></svg></div></div></div><div class="credit" id="splashCredit" aria-label="Created by Mahesh Vadher"></div><div class="skip">Tap to skip</div></div>
 
 <header class="tb-top no-print">
@@ -705,8 +789,9 @@ body{background:var(--bg);}
         <div class="tb-acts">
             <button type="button" class="tbb" onclick="showTab('new')"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>New Entry</button>
             <button type="button" class="tbb green" onclick="tb.openPay('due')"><svg class="ic" aria-hidden="true"><use href="#i-rupee"/></svg>Receive</button>
-            <button type="button" class="tbb gray" onclick="openBackupDialog()"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg>Backup</button>
+            <button type="button" class="tbb gray" onclick="openBackupDialog()"><svg class="ic" aria-hidden="true"><use href="#i-sync"/></svg>Sync</button>
         </div>
+        <div id="syncLine" class="sync-line"></div>
         <div class="tb-srch"><input id="tbQ" type="search" placeholder="Search customer name / mobile" oninput="tb.dash()" autocomplete="off"></div>
         <div id="tbTiles" class="tb-tiles"></div>
         <div id="tbList"></div>
@@ -717,6 +802,14 @@ body{background:var(--bg);}
     <div class="card no-print">
         <h2><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add New Stamp Record</h2>
         <form id="stampForm">
+            <div class="form-group" id="custPickWrap">
+                <label>Existing customer (optional)</label>
+                <div id="custPickSel" class="cp-sel" style="display:none"></div>
+                <div id="custPickBox">
+                    <input type="search" id="custPickQ" placeholder="Search saved customer name / mobile" oninput="custPickRender()" onfocus="custPickRender()" autocomplete="off">
+                    <div id="custPickList" class="cp-list"></div>
+                </div>
+            </div>
             <div class="grid-2">
                 <div class="form-group">
                     <label>Customer / Organization Name *</label>
@@ -821,11 +914,12 @@ body{background:var(--bg);}
             </div>
             <div class="sel-bar no-print" id="selBar">
                 <span class="sel-count" id="selCount">0 selected</span>
-                <button type="button" class="btn" id="bGen" onclick="genSelected()"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Generate PDF</button>
+                <button type="button" class="btn" id="bGen" onclick="genSelected()"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>PDF</button>
                 <button type="button" class="btn-wa" id="bWa" onclick="waSelected()"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</button>
-                <button type="button" class="btn-done" id="bPaid" onclick="paidSelected()"><svg class="ic" aria-hidden="true"><use href="#i-rupee"/></svg>Mark Paid</button>
-                <button type="button" class="btn-warn" id="bUnpaid" onclick="unpaidSelected()"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Mark Unpaid</button>
+                <button type="button" class="btn-done" id="bPaid" onclick="paidSelected()"><svg class="ic" aria-hidden="true"><use href="#i-rupee"/></svg>Paid</button>
+                <button type="button" class="btn-warn" id="bUnpaid" onclick="unpaidSelected()"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Unpaid</button>
                 <button type="button" class="btn-pdf" id="bEdit" onclick="editSelected()"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Edit</button>
+                <button type="button" class="btn-pdf" id="bPend" onclick="pendSelected()"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg>To Pending</button>
                 <button type="button" class="btn-delete" id="bDel" onclick="deleteSelected()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Delete</button>
             </div>
         </div>
@@ -857,31 +951,12 @@ body{background:var(--bg);}
                 <h3><svg class="ic" aria-hidden="true"><use href="#i-rupee"/></svg>Payment Details</h3>
                 <div id="custPayBody"></div>
             </div>
-            <div class="card">
-                <h3><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add New Stamp</h3>
-                <div class="form-group">
-                    <label>Payment Mode *</label>
-                    <select id="quickPayMode"><option value="">Select payment</option><option value="Debit">Debit</option><option value="Credit">Credit</option></select>
-                </div>
-                <div class="form-group">
-                    <label>Stamp Print Content (Text) *</label>
-                    <div id="quickStampWrap"></div>
-                </div>
-                <div class="form-group">
-                    <label>Order Document / Request Letter</label>
-                    <input type="file" id="quickDoc" accept="image/*,.pdf" multiple onchange="basketAdd('quick', this)">
-                    <div id="quickDocPrev" class="file-list"></div>
-                </div>
-                <div class="btn-group"><button type="button" class="btn btn-add-icon" onclick="addStampBox('quickStampWrap')" aria-label="Add another stamp" title="Add another stamp"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><button type="button" class="btn" id="quickSave" onclick="quickAddStamp()">Save Stamp</button></div>
+            <div class="card cust-actions">
+                <button type="button" class="btn" onclick="newStampForCust()"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>New Stamp for this customer</button>
             </div>
             <div class="card">
                 <h3><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Previous Stamps</h3>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>Date & Time</th><th>Stamp Content</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
-                        <tbody id="custHistBody"></tbody>
-                    </table>
-                </div>
+                <div id="custHistBody" class="hist-list"></div>
             </div>
         </div>
         </div>
@@ -920,9 +995,12 @@ body{background:var(--bg);}
 </div>
 <div id="bkDlg" role="dialog" aria-modal="true" onclick="if(event.target===this)closeBackupDialog()">
   <div class="box">
-    <button type="button" class="wabtn send-brand" onclick="backupData()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Backup</button>
-    <button type="button" class="wabtn btn-print" onclick="document.getElementById('bkFile').click()"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg>Restore</button>
+    <h3><svg class="ic" aria-hidden="true"><use href="#i-sync"/></svg>Sync</h3>
+    <div id="syncInfo" class="tb-info"></div>
+    <button type="button" class="wabtn send-brand" onclick="backupData()"><svg class="ic" aria-hidden="true"><use href="#i-sync"/></svg>Sync Now (save to Google Drive)</button>
+    <button type="button" class="wabtn btn-print" onclick="document.getElementById('bkFile').click()"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg>Restore from Drive / file</button>
     <input type="file" id="bkFile" accept=".json,application/json" hidden onchange="restoreData()">
+    <button type="button" class="wabtn btn-reset" onclick="closeBackupDialog()">Close</button>
   </div>
 </div>
 <div id="receiverDlg" role="dialog" aria-modal="true" aria-labelledby="receiverTitle">
@@ -1145,8 +1223,6 @@ body{background:var(--bg);}
     function collapseOpenCustomers() {
         openPend = null; custSel = null; regCust = null;
         if (typeof selected !== 'undefined' && selected.clear) selected.clear();
-        resetStampBoxes('quickStampWrap'); basketReset('quick');
-        const pm = document.getElementById('quickPayMode'); if (pm) pm.value = '';
         renderRegister();   // also re-renders the Customers list
     }
     function showTab(t) {
@@ -1747,9 +1823,21 @@ body{background:var(--bg);}
         const PW = 210, PH = 297;
 
         const canvas = await renderDetailsCanvas(record);
-        let w = PW, h = canvas.height * PW / canvas.width;
-        if (h > PH) { w = PW * PH / h; h = PH; }
-        doc.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', (PW - w) / 2, 0, w, h, undefined, 'FAST');
+        const pageHpx = Math.round(canvas.width * PH / PW);          // one A4 page = 1754px at this width
+        if (canvas.height <= pageHpx * 1.12) {
+            let w = PW, h = canvas.height * PW / canvas.width;
+            if (h > PH) { w = PW * PH / h; h = PH; }
+            doc.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', (PW - w) / 2, 0, w, h, undefined, 'FAST');
+        } else {
+            const nPages = Math.ceil(canvas.height / pageHpx);
+            for (let p = 0; p < nPages; p++) {
+                const sc = document.createElement('canvas'); sc.width = canvas.width; sc.height = pageHpx;
+                const sx = sc.getContext('2d'); sx.fillStyle = '#fff'; sx.fillRect(0, 0, sc.width, sc.height);
+                sx.drawImage(canvas, 0, p * pageHpx, canvas.width, pageHpx, 0, 0, canvas.width, pageHpx);
+                if (p) doc.addPage('a4', 'portrait');
+                doc.addImage(sc.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, PW, PH, undefined, 'FAST');
+            }
+        }
 
         // Attach every uploaded order document / letter to the generated PDF.
         for (const d of getDocs(record)) {
@@ -1757,7 +1845,7 @@ body{background:var(--bg);}
             if (!data) continue;
         if (data && data.startsWith('data:image')) {
             const img = await loadImage(data);
-            const margin = 4;
+            const margin = 8;
             const scale = Math.min((PW - 2 * margin) / img.naturalWidth, (PH - 2 * margin) / img.naturalHeight);
             const iw = img.naturalWidth * scale, ih = img.naturalHeight * scale;
             doc.addPage('a4', 'portrait');
@@ -1778,7 +1866,7 @@ body{background:var(--bg);}
                 const isLandscape = viewport.width > viewport.height;
                 doc.addPage('a4', isLandscape ? 'landscape' : 'portrait');
                 const pageW = isLandscape ? PH : PW, pageH = isLandscape ? PW : PH;
-                const fit = Math.min(pageW / pageCanvas.width, pageH / pageCanvas.height);
+                const fit = Math.min((pageW - 12) / pageCanvas.width, (pageH - 12) / pageCanvas.height);
                 const drawW = pageCanvas.width * fit, drawH = pageCanvas.height * fit;
                 doc.addImage(pageCanvas.toDataURL('image/jpeg', 0.92), 'JPEG',
                     (pageW - drawW) / 2, (pageH - drawH) / 2, drawW, drawH, undefined, 'FAST');
@@ -2240,14 +2328,14 @@ body{background:var(--bg);}
     function updatePaySummary(list) {
         const el = document.getElementById('paySummary');
         if (!el) return;
-        let dueN = 0, dueS = 0, paidN = 0, paidS = 0;
+        let dueN = 0, dueS = 0, paidN = 0, paidS = 0; const dueC = new Set();
         list.forEach(r => {
             if (!hasAmount(r)) return;
             const a = Number(r.billAmount) || 0;
-            if (r.billPayment === 'Unpaid') { dueN++; dueS += a; } else { paidN++; paidS += a; }
+            if (r.billPayment === 'Unpaid') { dueN++; dueS += a; dueC.add(custKey(r)); } else { paidN++; paidS += a; }
         });
         el.innerHTML =
-            `<div class="stat due"><small><i class="dot"></i>Pending</small><b>₹${fmtINR(dueS)}</b><em>${dueN} customer${dueN === 1 ? '' : 's'}</em></div>` +
+            `<div class="stat due"><small><i class="dot"></i>Pending</small><b>₹${fmtINR(dueS)}</b><em>${dueC.size} customer${dueC.size === 1 ? '' : 's'} · ${dueN} bill${dueN === 1 ? '' : 's'}</em></div>` +
             `<div class="stat ok"><small><i class="dot"></i>Paid</small><b>₹${fmtINR(paidS)}</b><em>${paidN} bill${paidN === 1 ? '' : 's'}</em></div>` +
             `<div class="stat all"><small>Total billed</small><b>₹${fmtINR(dueS + paidS)}</b><em>${dueN + paidN} bill${dueN + paidN === 1 ? '' : 's'}</em></div>`;
     }
@@ -2271,7 +2359,12 @@ body{background:var(--bg);}
     }
 
     // ================= BACKUP / RESTORE =================
-    function openBackupDialog() { document.getElementById('bkFile').value = ''; document.getElementById('bkDlg').style.display = 'flex'; }
+    function openBackupDialog() {
+        document.getElementById('bkFile').value = '';
+        const a = syncAgeText();
+        document.getElementById('syncInfo').innerHTML = `<b>${esc(a.txt)}</b><br>${records.length} record${records.length === 1 ? '' : 's'} saved on this phone.<br>Sync Now makes a backup file and opens the share sheet — choose <b>Drive</b> to keep it safe.`;
+        document.getElementById('bkDlg').style.display = 'flex';
+    }
     function closeBackupDialog() { document.getElementById('bkDlg').style.display = 'none'; }
 
     async function backupData() {
@@ -2288,7 +2381,9 @@ body{background:var(--bg);}
             if (handle) { const w = await handle.createWritable(); await w.write(blob); await w.close(); }
             else if (NATIVE) await saveFileNative(fname, blob, { share: true });
             else await saveOutput(fname, blob, null);
-            try { localStorage.setItem('rudrakshLastBackup', d.toLocaleString('en-IN')); } catch (e) {}
+            try { localStorage.setItem('rudrakshLastBackup', d.toLocaleString('en-IN')); localStorage.setItem('rudrakshLastSyncISO', d.toISOString()); } catch (e) {}
+            updateSyncLine();
+            toast('Sync file ready — save it to Drive');
             closeBackupDialog();
         } catch (e) { console.error(e); toast('Backup failed: ' + e.message); }
     }
@@ -2541,6 +2636,7 @@ body{background:var(--bg);}
     // Reset Form Inputs and Previews
     function resetFormInputs() {
         document.getElementById('stampForm').reset();
+        custPickClear();
         basketReset('new');
         resetStampBoxes('stampTextWrap');
         setCurrentDateTime();
@@ -2562,7 +2658,7 @@ body{background:var(--bg);}
     function updateSelBar() {
         const n = selectedRecs().length;
         document.getElementById('selCount').textContent = n + ' selected';
-        ['bGen', 'bPaid', 'bUnpaid', 'bDel'].forEach(id => { document.getElementById(id).disabled = n === 0; });
+        ['bGen', 'bPaid', 'bUnpaid', 'bDel', 'bPend'].forEach(id => { document.getElementById(id).disabled = n === 0; });
         const one = document.getElementById('bWa'), ed = document.getElementById('bEdit');
         one.disabled = ed.disabled = n !== 1;
         one.title = ed.title = n === 1 ? '' : 'Select exactly one customer';
@@ -2671,17 +2767,17 @@ body{background:var(--bg);}
 
         const kv = (label, html) => `<div class="kv"><span>${label}</span><div>${html}</div></div>`;
         const pendRec = rec => `<div class="pend-rec">
-            ${kv('Date & Time', esc(rec.dateTime))}
-            ${kv('Customer', `<strong>${esc(rec.customerName)}</strong><br>${esc(rec.contactNumber)}`)}
-            ${kv('Payment / Qty', `${rec.payMode ? `<span class="pm-badge">${esc(rec.payMode)}</span><br>` : ''}<strong>Amount: ₹${esc(fmtINR(rec.billAmount || 0))}</strong><br>${esc(rec.stampType || '')}${rec.stampSize ? `<br><small>${esc(rec.stampSize)}</small>` : ''}<br><small>Qty: ${getQty(rec)}</small>`)}
-            ${kv('Stamp Content', `<div class="stamp-text">${esc(contentsText(rec))}</div>`)}
-            ${kv('Collector', `<strong>${esc(rec.receiverName || rec.collectorName || 'Self')}</strong>${rec.receiverPhone ? `<br><small>${esc(rec.receiverPhone)}</small>` : ''}<br><small>${esc(rec.receiverIdType || 'ID')}: ${esc(rec.receiverIdNumber || rec.collectorAadhaar || 'N/A')}</small>`)}
-            ${kv('Status', `<span class="st-pending">${IC('clock')}Stamp Pending</span>`)}
-            ${kv('Action', `<div class="pend-actions">
+            <div class="pr-top"><div class="pr-who"><strong>${esc(rec.customerName)}</strong><small>${esc(rec.contactNumber || '')}</small></div><span class="st-pending">${IC('clock')}Pending</span></div>
+            <div class="pr-meta">${esc(rec.dateTime)}</div>
+            <div class="stamp-text">${esc(contentsText(rec))}</div>
+            <div class="tb-chips">${rec.payMode ? `<span class="tb-chip b">${esc(rec.payMode)}</span>` : ''}${(Number(rec.billAmount) || 0) > 0 ? `<span class="tb-chip">Amount ₹${esc(fmtINR(rec.billAmount))}</span>` : ''}<span class="tb-chip">Qty ${getQty(rec)}</span>${getDocs(rec).length ? `<span class="tb-chip">${getDocs(rec).length} doc</span>` : ''}</div>
+            ${(rec.receiverName || rec.collectorName) ? `<div class="pr-meta" style="margin-top:6px">Receiver: <b>${esc(rec.receiverName || rec.collectorName)}</b>${rec.receiverPhone ? ' · ' + esc(rec.receiverPhone) : ''}</div>` : ''}
+            <div class="act-grid">
                 <button type="button" class="btn-done" onclick="markDone(${rec.id})">${IC('check')}Completed</button>
                 <button type="button" class="btn-pdf" onclick="editRecord(${rec.id})">${IC('edit')}Edit</button>
                 <button type="button" class="btn-pdf" onclick="pdfFor(${rec.id})">${IC('file')}PDF</button>
-                <button type="button" class="btn-delete" onclick="deleteRecord(${rec.id})">${IC('trash')}Delete</button></div>`)}
+                <button type="button" class="btn-delete" onclick="deleteRecord(${rec.id})">${IC('trash')}Delete</button>
+            </div>
         </div>`;
         const pendGroups = groupCustomers(pend);
         if (openPend && !pendGroups.some(g => g.key === openPend)) openPend = null;
@@ -2749,7 +2845,7 @@ body{background:var(--bg);}
         return g.name.toLowerCase().includes(q) || String(g.mobile).replace(/\D/g, '').includes(q.replace(/\D/g, '') || '\u0000') || String(g.mobile).includes(q);
     }
     function dueSum(recs) {
-        return recs.filter(r => hasAmount(r) && r.billPayment === 'Unpaid').reduce((t, r) => t + (Number(r.billAmount) || 0), 0);
+        return recs.filter(r => (r.status || 'done') === 'done' && hasAmount(r) && r.billPayment === 'Unpaid').reduce((t, r) => t + (Number(r.billAmount) || 0), 0);
     }
     function renderRegList(done) {
         const q = (document.getElementById('regSearch') || {}).value;
@@ -2789,7 +2885,7 @@ body{background:var(--bg);}
         updatePaySummary(records.filter(r => (r.status || 'done') === 'done'));
         const q = (document.getElementById('custSearch') || {}).value;
         const pf = (document.getElementById('payFilter') || {}).value || 'all';
-        const paidAny = g => g.recs.some(r => hasAmount(r) && r.billPayment !== 'Unpaid');
+        const paidAny = g => g.recs.some(r => (r.status || 'done') === 'done' && hasAmount(r) && r.billPayment !== 'Unpaid');
         const list = groups.filter(g => matchesSearch(g, q)).filter(g => pf === 'all' || (pf === 'due' ? dueSum(g.recs) > 0 : (dueSum(g.recs) === 0 && paidAny(g))));
         const body = document.getElementById('custListBody');
         body.innerHTML = list.length ? list.map(g => {
@@ -2820,48 +2916,116 @@ body{background:var(--bg);}
         }).join('') : '<div class="acc-empty" style="padding:6px 0;">No payment recorded yet. The amount is entered when a stamp is marked Completed.</div>';
         document.getElementById('custHistBody').innerHTML = g.recs.map(rec => {
             const done = (rec.status || 'done') === 'done';
-            const pay = hasAmount(rec) ? (rec.billPayment === 'Unpaid' ? `<br><span class="pay-badge pay-due"><i class="dot"></i>Pending ₹${esc(fmtINR(rec.billAmount))}</span>` : `<br><span class="pay-badge pay-ok"><i class="dot"></i>Paid ₹${esc(fmtINR(rec.billAmount))}</span>`) : '';
-            return `<tr>
-                <td data-label="Date">${esc(rec.dateTime || '')}</td>
-                <td data-label="Stamp" style="white-space:pre-wrap;">${esc(contentsText(rec))}</td>
-                <td data-label="Payment">${rec.payMode ? `<span class="pm-badge">${esc(rec.payMode)}</span>` : '—'}${pay}</td>
-                <td data-label="Status">${done ? `<span class="st-done">${IC('check')}Done</span>` : `<span class="st-pending">${IC('clock')}Pending</span>`}</td>
-                <td data-label="Action"><button type="button" class="btn-pdf" onclick="reuseStamp(${rec.id})">${IC('repeat')}Use again</button>
-                    ${done ? '' : `<button type="button" class="btn-done" onclick="markDone(${rec.id})">${IC('check')}Completed</button>`}
-                    <button type="button" class="btn-pdf" onclick="editRecord(${rec.id})">${IC('edit')}Edit</button></td></tr>`;
+            const due = done && hasAmount(rec) && rec.billPayment === 'Unpaid';
+            const cls = !done ? 'p' : due ? 'u' : 'd';
+            return `<div class="hc ${cls}">
+                <div class="hc-top"><span class="hc-date">${esc(rec.dateTime || '')}</span>${done ? `<span class="st-done">${IC('check')}Stamp Done</span>` : `<span class="st-pending">${IC('clock')}Stamp Pending</span>`}</div>
+                <div class="hc-text">${esc(contentsText(rec))}</div>
+                <div class="hc-pay">${rec.payMode ? `<span class="pm-badge">${esc(rec.payMode)}</span>` : ''}${payChip(rec)}</div>
+                <div class="act-grid">
+                    <button type="button" class="btn-pdf" onclick="reuseStamp(${rec.id})">${IC('repeat')}Use again</button>
+                    ${done ? `<button type="button" class="btn-warn" onclick="moveToPending(${rec.id})">${IC('undo')}To Pending</button>`
+                           : `<button type="button" class="btn-done" onclick="markDone(${rec.id})">${IC('check')}Completed</button>`}
+                    <button type="button" class="btn-pdf" onclick="editRecord(${rec.id})">${IC('edit')}Edit</button>
+                    <button type="button" class="btn-delete" onclick="deleteRecord(${rec.id})">${IC('trash')}Delete</button>
+                </div>
+            </div>`;
         }).join('');
         slot.appendChild(dv); dv.style.display = '';
     }
     function openCust(k) {
         const opening = custSel !== k;
         custSel = opening ? k : null;
-        resetStampBoxes('quickStampWrap'); basketReset('quick');
-        document.getElementById('quickPayMode').value = '';
         renderCustomers();
         if (opening) { const el = document.querySelector('#custListBody .acc-item.open'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
     function closeCust() { custSel = null; renderCustomers(); }
+    // ---- New Entry helpers: pick a saved customer instead of adding a stamp inside the customer ----
+    function startNewEntry(g, texts, payMode) {
+        showTab('new');
+        if (g) custPickChoose(g.key);
+        resetStampBoxes('stampTextWrap', texts && texts.length ? texts : null);
+        document.getElementById('payMode').value = payMode || '';
+        const first = document.querySelector('#stampTextWrap textarea');
+        window.scrollTo(0, 0);
+        if (first) setTimeout(() => first.focus(), 250);
+    }
     function reuseStamp(id) {
         const rec = records.find(r => r.id === id); if (!rec) return;
-        resetStampBoxes('quickStampWrap', getContents(rec));
-        document.getElementById('quickPayMode').value = rec.payMode || '';
-        document.getElementById('quickStampWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        toast('Stamp content copied — change it if needed, then Save Stamp');
+        const g = groupCustomers(records).find(x => x.key === custKey(rec));
+        startNewEntry(g, getContents(rec), rec.payMode || '');
+        toast('Stamp content copied — change it if needed, then Save Record');
     }
-    async function quickAddStamp() {
+    function newStampForCust() {
         const g = groupCustomers(records).find(x => x.key === custSel); if (!g) return;
-        const texts = readStampBoxes('quickStampWrap');
-        if (!texts.length || texts.some(t => !t)) { toast('Please fill the content of every stamp'); return; }
-        const pm = document.getElementById('quickPayMode').value;
-        if (!pm) { toast('Please select Debit or Credit'); return; }
-        const btn = document.getElementById('quickSave'); btn.disabled = true;
+        startNewEntry(g, null, '');
+    }
+    function custPickRender() {
+        const box = document.getElementById('custPickList'); if (!box) return;
+        const q = (document.getElementById('custPickQ').value || '').trim();
+        const groups = groupCustomers(records).filter(g => matchesSearch(g, q)).slice(0, q ? 8 : 5);
+        if (!groups.length) { box.innerHTML = q ? '<div class="muted-note" style="margin:6px 2px 0">No saved customer found — type the name and mobile below.</div>' : ''; return; }
+        box.innerHTML = groups.map(g => `<button type="button" class="cp-item" data-k="${esc(g.key)}" onclick="custPickChoose(this.dataset.k)"><b>${esc(g.name)}</b><small>${esc(g.mobile || '')}</small></button>`).join('');
+    }
+    function custPickChoose(key) {
+        const g = groupCustomers(records).find(x => x.key === key); if (!g) return;
+        const n = document.getElementById('customerName'), m = document.getElementById('contactNumber');
+        n.value = g.name; m.value = g.mobile; n.readOnly = m.readOnly = true;
+        const sel = document.getElementById('custPickSel');
+        sel.innerHTML = `<div style="min-width:0"><b>${esc(g.name)}</b><br><small>${esc(g.mobile || '')} · ${g.recs.length} stamp${g.recs.length > 1 ? 's' : ''}</small></div><button type="button" class="btn-pdf" onclick="custPickClear()">${IC('x')}Change</button>`;
+        sel.style.display = 'flex';
+        document.getElementById('custPickBox').style.display = 'none';
+        document.getElementById('custPickQ').value = ''; document.getElementById('custPickList').innerHTML = '';
+    }
+    function custPickClear() {
+        const n = document.getElementById('customerName'), m = document.getElementById('contactNumber');
+        n.readOnly = m.readOnly = false; n.value = ''; m.value = '';
+        document.getElementById('custPickSel').style.display = 'none';
+        document.getElementById('custPickBox').style.display = '';
+    }
+
+    // ---- payment chip: always says clearly whether payment is pending / paid / not billed yet ----
+    function payChip(rec) {
+        const done = (rec.status || 'done') === 'done';
+        const a = Number(rec.billAmount) || 0;
+        if (done && hasAmount(rec)) {
+            if (rec.billPayment === 'Unpaid') return `<span class="pay-badge pay-due"><i class="dot"></i>Payment Pending ₹${esc(fmtINR(a))}</span>`;
+            return `<span class="pay-badge pay-ok"><i class="dot"></i>Paid ₹${esc(fmtINR(a))}${rec.paidMode ? ' · ' + esc(rec.paidMode) : ''}</span>`;
+        }
+        if (!done && a > 0) return `<span class="pay-badge pay-none"><i class="dot"></i>Amount ₹${esc(fmtINR(a))} · billed when stamp is completed</span>`;
+        return '<span class="pay-badge pay-none"><i class="dot"></i>No amount yet</span>';
+    }
+    // ---- Completed stamp -> back to Pending ----
+    async function moveToPending(id) {
+        const rec = records.find(r => r.id === id); if (!rec) return;
+        if (!(await ask(`${rec.customerName || ''} — move this stamp back to Pending? (Receiver and bill details are kept.)`))) return;
+        rec.status = 'pending'; rec.doneAt = null;
+        try { await saveRec(rec); renderRegister(); toast('Moved back to Pending'); }
+        catch (e) { toast('Could not save: ' + e.message); }
+    }
+    async function pendSelected() {
+        const list = selectedRecs();
+        if (!list.length) { toast('Tick at least one completed stamp first'); return; }
+        if (!(await ask(`Move ${list.length} stamp${list.length > 1 ? 's' : ''} back to Pending?`))) return;
         try {
-            const newRec = await addPendingRecord(g.name, g.mobile, texts, pm, 0, baskets.quick.files);
-            resetStampBoxes('quickStampWrap'); basketReset('quick');
-            document.getElementById('quickPayMode').value = '';
-            toast('Stamp added (it is in Pending on New Entry)');
-            offerRegWhatsApp(newRec);
-        } finally { btn.disabled = false; }
+            for (const r of list) { r.status = 'pending'; r.doneAt = null; await saveRec(r); selected.delete(r.id); }
+            renderRegister(); toast(list.length + ' moved back to Pending');
+        } catch (e) { toast('Could not save: ' + e.message); }
+    }
+    // ---- Sync status ----
+    function lastSyncDate() { try { const v = localStorage.getItem('rudrakshLastSyncISO'); return v ? new Date(v) : null; } catch (e) { return null; } }
+    function syncAgeText() {
+        const d = lastSyncDate();
+        if (!d || isNaN(d)) return { txt: 'Not synced yet', warn: true };
+        const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+        const when = d.toLocaleString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+        return { txt: 'Last sync: ' + when, warn: days >= 2 };
+    }
+    function updateSyncLine() {
+        const el = document.getElementById('syncLine'); if (!el) return;
+        const a = syncAgeText();
+        el.className = 'sync-line' + (a.warn ? ' warn' : '');
+        el.innerHTML = IC('sync') + '<span>' + esc(a.txt) + (a.warn ? ' — tap Sync' : '') + '</span>';
     }
 
     // Print only the Register tab when the user chooses Print Register.
@@ -2944,7 +3108,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script>
 // "Take photo" button next to every photo upload: opens the phone camera and feeds the picture to the same field
 document.addEventListener('DOMContentLoaded', function () {
-  ['requestDoc', 'quickDoc', 'donePhoto', 'doneStampImg', 'editDocInput', 'editPhoto', 'editStampInput'].forEach(function (id) {
+  ['requestDoc', 'donePhoto', 'doneStampImg', 'editDocInput', 'editPhoto', 'editStampInput'].forEach(function (id) {
     var main = document.getElementById(id);
     if (!main || main.dataset.cam) return;
     main.dataset.cam = '1';
@@ -3000,7 +3164,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (hasAmount(r) && (due || paid)) right = `<span class="tb-amt ${due ? 'r' : 'g'}">${esc(money(amt(r)))}</span>`;
     else if (pend && amt(r)) right = `<span class="tb-amt">${esc(money(amt(r)))}</span>`;
     const chips = [];
-    if (pend) chips.push(`<span class="tb-chip a">${IC('clock')}Stamp Pending</span>`);
+    if (pend) { chips.push(`<span class="tb-chip a">${IC('clock')}Stamp Pending</span>`); if (amt(r)) chips.push(`<span class="tb-chip">Not billed yet</span>`); }
     else chips.push(`<span class="tb-chip g">${IC('check')}Stamp Done</span>`);
     if (due) chips.push(`<span class="tb-chip r">Payment Pending</span>`);
     if (paid) chips.push(`<span class="tb-chip g">Paid${r.paidMode ? ' · ' + esc(r.paidMode) : ''}</span>`);
@@ -3009,6 +3173,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (pend) btns = `<button type="button" class="tbb green sm" onclick="markDone(${r.id})">${IC('check')}Completed</button><button type="button" class="tbb sm" onclick="tb.go('pend')">${IC('clock')}Open</button>`;
     else if (due) btns = `<button type="button" class="tbb green sm" onclick="tb.askPay([${r.id}])">${IC('rupee')}Receive</button><button type="button" class="tbb gray sm" onclick="tb.remind('${ek(custKey(r))}')">${IC('whatsapp')}Remind</button>`;
     else if (paid && ctx === 'pay') btns = `<button type="button" class="tbb amber sm" onclick="markUnpaid(${r.id})">${IC('alert')}Mark Unpaid</button>`;
+    if (!pend && ctx === 'dash') btns += `<button type="button" class="tbb gray sm" onclick="moveToPending(${r.id})">${IC('undo')}To Pending</button>`;
     const when = (paid && r.paidAt) ? 'Paid: ' + r.paidAt : r.dateTime;
     return `<div class="tb-row ${cls}">
       <div class="tb-r1"><b>${esc(r.customerName || 'N/A')}</b>${right}</div>
@@ -3052,17 +3217,17 @@ document.addEventListener('DOMContentLoaded', function () {
     return { pend, done, due, paid, today, month, billedAll, monthBilled, groups: groupCustomers(records) };
   }
   function tile(k, cls, ico, val, lab, sub) {
-    return `<button type="button" class="tb-tile ${cls}${dashSel === k ? ' on' : ''}" onclick="tb.sel('${k}')"><i>${IC(ico)}</i><b>${val}</b><span>${lab}</span>${sub ? `<em>${sub}</em>` : '<em>&nbsp;</em>'}</button>`;
+    return `<button type="button" class="tb-tile ${cls}${dashSel === k ? ' on' : ''}" onclick="tb.tile('${k}')"><i>${IC(ico)}</i><b>${val}</b><span>${lab}</span>${sub ? `<em>${sub}</em>` : '<em>&nbsp;</em>'}</button>`;
   }
   function renderDash() {
     const tiles = $('tbTiles'); if (!tiles) return;
     const S = stats();
     tiles.innerHTML =
-      tile('pend', 'a', 'clock', S.pend.length, 'Stamp Pending', 'tap to view') +
-      tile('done', 'g', 'check', S.done.length, 'Stamp Completed', '') +
+      tile('pend', 'a', 'clock', S.pend.length, 'Stamp Pending', 'tap to open') +
+      tile('done', 'g', 'check', S.done.length, 'Stamp Completed', 'tap to open') +
       tile('due', 'r', 'alert', esc(money(sum(S.due))), 'Payment Pending', S.due.length + ' bill' + (S.due.length === 1 ? '' : 's')) +
       tile('paid', 't', 'rupee', esc(money(sum(S.paid))), 'Payment Received', S.paid.length + ' bill' + (S.paid.length === 1 ? '' : 's')) +
-      tile('cust', 'b', 'users', S.groups.length, 'Customers', '') +
+      tile('cust', 'b', 'users', S.groups.length, 'Customers', 'tap to open') +
       tile('today', 'p', 'plus', S.today.length, 'Today’s Entries', '') +
       tile('month', 'i', 'book', esc(money(sum(S.monthBilled))), 'This Month Billed', S.month.length + ' entr' + (S.month.length === 1 ? 'y' : 'ies')) +
       tile('total', 'o', 'file', esc(money(sum(S.billedAll))), 'Total Billed', S.billedAll.length + ' bill' + (S.billedAll.length === 1 ? '' : 's'));
@@ -3193,7 +3358,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // ---------- refresh + public API ----------
   function refresh() {
     try {
-      renderDash(); renderPay(); pendFilter();
+      renderDash(); renderPay(); pendFilter(); if (typeof updateSyncLine === 'function') updateSyncLine();
       const due = records.filter(isDue).length, b = $('dueBadge');
       if (b) { b.textContent = due; b.style.display = due ? '' : 'none'; }
     } catch (e) { console.error('dashboard refresh failed', e); }
@@ -3201,6 +3366,19 @@ document.addEventListener('DOMContentLoaded', function () {
   window.tb = {
     refresh: refresh, dash: renderDash, pay: renderPay, pendFilter: pendFilter,
     sel: k => { dashSel = k; renderDash(); },
+    tile: k => {
+      const nav = {
+        pend: () => showTab('pend'),
+        done: () => showTab('reg'),
+        due: () => { payFlt = 'due'; payMFlt = 'all'; showTab('pay'); },
+        paid: () => { payFlt = 'paid'; payMFlt = 'all'; showTab('pay'); },
+        cust: () => showTab('cust'),
+        total: () => { payFlt = 'all'; payMFlt = 'all'; payView = 'cust'; showTab('pay'); }
+      };
+      if (nav[k]) { nav[k](); return; }
+      dashSel = k; renderDash();
+      const l = $('tbList'); if (l && l.scrollIntoView) l.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
     go: t => showTab(t),
     openPay: f => { payFlt = f || 'due'; showTab('pay'); },
     setFlt: v => { payFlt = v; payMFlt = 'all'; renderPay(); },
