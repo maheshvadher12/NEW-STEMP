@@ -1,0 +1,13 @@
+{
+  "appId": "com.rudraksh.stampregister",
+  "appName": "Rudraksh Stamp Register",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#f3f5fa",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
